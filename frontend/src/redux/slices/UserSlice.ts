@@ -1,49 +1,49 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
+export interface UserInfo {
+  id: number
+  account_id: string
+  name: string
+  role: 'student' | 'teacher' | 'staff' | 'admin'
+  email: string
+  image: string
+  faculty: string
+  status: string
+}
+
 interface UserState {
-  id: string | null
-  name: string | null
-  role: string | null
-  image: string | null
+  userInfo: UserInfo | null
   isAuthenticated: boolean
+  token: string | null
 }
 
 const initialState: UserState = {
-  id: null,
-  name: null,
-  role: null,
-  image: null,
+  userInfo: null,
   isAuthenticated: false,
+  token: localStorage.getItem('s3_token') || null,
 }
 
 const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
-    login(
+    setLoginSuccess: (
       state,
-      action: PayloadAction<{
-        id: string
-        name: string
-        role: string
-        image: string
-      }>
-    ) {
-      state.id = action.payload.id
-      state.name = action.payload.name
-      state.role = action.payload.role
-      state.image = action.payload.image
+      action: PayloadAction<{ user: UserInfo; token: string }>
+    ) => {
+      state.userInfo = action.payload.user
+      state.token = action.payload.token
       state.isAuthenticated = true
+      localStorage.setItem('s3_token', action.payload.token)
     },
-    logout(state) {
-      state.id = null
-      state.name = null
-      state.role = null
-      state.image = null
+    setLogout: (state) => {
+      state.userInfo = null
+      state.token = null
       state.isAuthenticated = false
+      localStorage.removeItem('s3_token')
     },
   },
 })
 
-export const { login, logout } = userSlice.actions
+export const { setLoginSuccess, setLogout } = userSlice.actions
 export default userSlice.reducer

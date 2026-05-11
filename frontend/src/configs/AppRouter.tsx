@@ -7,9 +7,12 @@ import i18n from 'i18next'
 import type { RootState } from '@/redux'
 import * as Constants from '@/utils/Constants'
 
-import { LoginPage, RegisterPage } from '@/features/auth'
+import { LoginPage } from '@/features/auth'
 import { HomePage } from '@/features/home'
-import { MovieDetailPage, MovieListPage } from '@/features/movies'
+import { BookingPage } from '@/features/booking'
+import { ForumPage } from '@/features/forum'
+import { HistoryPage } from '@/features/history'
+import { ManagePage } from '@/features/manage'
 import NotFound from '@/pages/NotFoundPage'
 import ServerError from '@/pages/ServerErrorPage'
 
@@ -24,14 +27,26 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           {
-            path: Constants.PATH.MOVIE,
+            path: Constants.PATH.BOOKING,
             children: [
-              { index: true, element: <MovieListPage /> },
-              {
-                path: Constants.PATH.MOVIE_DETAIL,
-                element: <MovieDetailPage />,
-              },
+              { index: true, element: <BookingPage /> },
+              // {
+              //   path: Constants.PATH.FORUM,
+              //   element: <ForumPage />,
+              // },
             ],
+          },
+          {
+            path: Constants.PATH.FORUM,
+            element: <ForumPage />,
+          },
+          {
+            path: Constants.PATH.HISTORY,
+            element: <HistoryPage />,
+          },
+          {
+            path: Constants.PATH.MANAGE,
+            element: <ManagePage />,
           },
           { path: Constants.PATH.UNKNOWN, element: <NotFound /> },
         ],
@@ -43,7 +58,6 @@ const router = createBrowserRouter([
     errorElement: <ServerError />,
     children: [
       { path: Constants.PATH.LOGIN, element: <LoginPage /> },
-      { path: Constants.PATH.REGISTER, element: <RegisterPage /> },
       { path: Constants.PATH.UNKNOWN, element: <NotFound /> },
     ],
   },

@@ -21,10 +21,10 @@ export const MODAL_MODES = {
 export const PATH = {
   // Private routes
   HOME: '/',
-  MOVIE: '/movie',
-  MOVIE_DETAIL: 'detail',
-  MUSIC: '/music',
-  CELEBRITY: '/celebrity',
+  BOOKING: '/booking',
+  FORUM: '/forum',
+  HISTORY: '/history',
+  MANAGE: '/manage',
   MY_ACCOUNT: '/my-account',
   USER_MANAGEMENT: '/user-management',
 
