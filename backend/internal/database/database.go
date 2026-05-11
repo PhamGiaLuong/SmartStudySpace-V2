@@ -28,8 +28,17 @@ func ConnectDB() {
 	}
 
 	logger.Log.Info("Successfully connected to Supabase PostgreSQL!")
-	
-	err = DB.AutoMigrate(&models.User{}) 
+
+	err = DB.AutoMigrate(
+		&models.User{},
+		&models.Room{},
+		&models.RoomIssue{},
+		&models.Booking{},
+		&models.BookingReport{},
+		&models.ForumPost{},
+		&models.ForumReply{},
+		&models.Announcement{},
+	)
 	if err != nil {
 		logger.Log.Error("Auto Migration failed", zap.Error(err))
 	} else {

@@ -19,7 +19,7 @@ func main() {
 	}
 
 	logger.InitLogger()
-	defer logger.Log.Sync() 
+	defer logger.Log.Sync()
 
 	logger.Log.Info("Smart Study Space (S3-MRS v2)...")
 
@@ -37,7 +37,7 @@ func main() {
 
 	// Running the server
 	logger.Log.Info("Server is running on ", zap.String("port", port))
-	
+
 	if err := r.Run(fmt.Sprintf(":%s", port)); err != nil {
 		logger.Log.Fatal("Critical error while running server", zap.Error(err))
 	}

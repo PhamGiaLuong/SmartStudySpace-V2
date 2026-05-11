@@ -18,7 +18,7 @@ func JWTAuth() gin.HandlerFunc {
 		secretStr = "default_unsafe_secret_for_dev_only"
 	}
 	jwtSecret := []byte(secretStr)
-	
+
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
 		if authHeader == "" || !strings.HasPrefix(authHeader, "Bearer ") {
@@ -43,7 +43,7 @@ func JWTAuth() gin.HandlerFunc {
 
 		if claims, ok := token.Claims.(jwt.MapClaims); ok {
 			c.Set("userID", claims["user_id"])
-			c.Set("role", claims["role"]) 
+			c.Set("role", claims["role"])
 		} else {
 			response.Error(c, http.StatusInternalServerError, "Failed to parse token claims")
 			c.Abort()

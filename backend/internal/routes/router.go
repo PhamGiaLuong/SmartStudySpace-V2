@@ -30,7 +30,7 @@ func SetupRouter() *gin.Engine {
 	// Public APIs
 	// v1 := r.Group("/api/v1")
 	// {
-		// v1.POST("/login", authHandler.Login)
+	// v1.POST("/login", authHandler.Login)
 	// }
 
 	// User APIs
