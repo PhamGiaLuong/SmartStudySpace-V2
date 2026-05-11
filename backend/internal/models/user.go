@@ -15,7 +15,7 @@ type User struct {
 	Email     string         `gorm:"uniqueIndex;not null;type:varchar(100)" json:"email"`
 	Avatar    string         `gorm:"column:image;type:text" json:"image"`
 	Faculty   string         `gorm:"type:varchar(150)" json:"faculty"`
-	Status    string         `gorm:"type:varchar(50);default:'Đang hoạt động'" json:"status"`
+	Status    string         `gorm:"type:varchar(20);default:'active'" json:"status"`
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`

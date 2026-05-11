@@ -1,7 +1,10 @@
 package routes
 
 import (
+	"backend/internal/handlers"
 	"backend/internal/middlewares"
+	"backend/internal/repository"
+	"backend/internal/service"
 	"backend/pkg/response"
 	"net/http"
 
@@ -11,6 +14,10 @@ import (
 
 func SetupRouter() *gin.Engine {
 	r := gin.New()
+
+	userRepo := repository.NewUserRepository()
+	userService := service.NewUserService(userRepo)
+	userHandler := handlers.NewUserHandler(userService)
 
 	// Global Middlewares
 	r.Use(middlewares.GinLogger())
@@ -28,10 +35,10 @@ func SetupRouter() *gin.Engine {
 	})
 
 	// Public APIs
-	// v1 := r.Group("/api/v1")
-	// {
-	// v1.POST("/login", authHandler.Login)
-	// }
+	v1 := r.Group("/api/v1")
+	{
+		v1.POST("/auth/login", userHandler.Login)
+	}
 
 	// User APIs
 	user := r.Group("/api/v1")
@@ -42,9 +49,10 @@ func SetupRouter() *gin.Engine {
 
 	// Admin APIs
 	admin := r.Group("/api/v1/admin")
-	admin.Use(middlewares.JWTAuth(), middlewares.RequireRole("ADMIN"))
+	admin.Use(middlewares.JWTAuth(), middlewares.RequireRole("admin"))
 	{
-		// admin.POST("/rooms", roomHandler.CreateRoom)
+		admin.POST("/staffs", userHandler.AddStaff)
+		admin.PATCH("/users/:id/status", userHandler.ChangeStatus)
 	}
 
 	return r

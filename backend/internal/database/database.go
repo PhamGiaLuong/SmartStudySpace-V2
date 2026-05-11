@@ -44,4 +44,6 @@ func ConnectDB() {
 	} else {
 		logger.Log.Info("Successfully synchronized database tables")
 	}
+
+	SeedData()
 }
